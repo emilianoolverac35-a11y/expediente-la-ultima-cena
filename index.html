@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="Siete expedientes. Siete investigaciones. Una misión: descubrir la verdad.">
+
+    <title>Expedientes de Investigación</title>
+
+    <!-- Hoja de estilos -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- JavaScript -->
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- FONDO Y EFECTOS AMBIENTALES -->
+    <div class="background-effects" aria-hidden="true">
+        <div class="background-glow"></div>
+        <div class="background-noise"></div>
+        <div class="background-vignette"></div>
+    </div>
+
+
+    <!-- APLICACIÓN PRINCIPAL -->
+    <div id="app" class="app-container">
+
+
+        <!-- =====================================
+             ENCABEZADO GENERAL
+        ====================================== -->
+
+        <header class="main-header">
+
+            <div class="brand">
+                <div class="brand-symbol">EI</div>
+
+                <div class="brand-information">
+                    <span class="brand-name">EXPEDIENTES</span>
+                    <span class="brand-subtitle">DE INVESTIGACIÓN</span>
+                </div>
+            </div>
+
+            <div class="header-controls">
+
+                <div id="session-badge" class="session-badge" hidden>
+                    <span class="status-indicator"></span>
+                    INVESTIGACIÓN ACTIVA
+                </div>
+
+                <button
+                    type="button"
+                    id="audio-toggle"
+                    class="audio-button"
+                    aria-pressed="false"
+                    aria-label="Activar o silenciar sonidos"
+                >
+                    <span class="audio-icon">♪</span>
+                    <span id="audio-label">SONIDO DESACTIVADO</span>
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================
+             CONTENIDO PRINCIPAL
+        ====================================== -->
+
+        <main class="main-content">
+
+
+            <!-- =================================
+                 PANTALLA 1: BIENVENIDA Y REGISTRO
+            ================================== -->
+
+            <section
+                id="screen-welcome"
+                class="screen welcome-screen is-active"
+                data-screen="welcome"
+            >
+
+                <div class="welcome-content">
+
+                    <div class="section-label">
+                        <span class="label-line"></span>
+                        ARCHIVO DE INVESTIGACIÓN / 007
+                    </div>
+
+                    <h1 class="main-title">
+                        EXPEDIENTES
+                        <span>DE INVESTIGACIÓN</span>
+                    </h1>
+
+                    <div class="title-divider"></div>
+
+                    <p class="welcome-description">
+                        Siete casos sin resolver.
+                        Siete oportunidades para descubrir la verdad.
+
+                        <br><br>
+
+                        Examina las evidencias, analiza las declaraciones
+                        y demuestra tus habilidades de deducción.
+                    </p>
+
+
+                    <div class="registration-panel">
+
+                        <div class="panel-heading">
+                            <span class="panel-number">01</span>
+
+                            <div>
+                                <h2>IDENTIFICACIÓN DEL INVESTIGADOR</h2>
+                                <p>Registra tus datos para abrir el expediente.</p>
+                            </div>
+                        </div>
+
+
+                        <form id="identity-form" autocomplete="on">
+
+                            <div class="form-group">
+
+                                <label for="player-name">
+                                    NOMBRE
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="player-name"
+                                    name="playerName"
+                                    placeholder="Introduce tu nombre"
+                                    autocomplete="given-name"
+                                    maxlength="30"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="player-surname">
+                                    APELLIDO
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="player-surname"
+                                    name="playerSurname"
+                                    placeholder="Introduce tu apellido"
+                                    autocomplete="family-name"
+                                    maxlength="30"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <button
+                                type="submit"
+                                class="primary-button"
+                            >
+                                <span>REGISTRAR INVESTIGADOR</span>
+                                <span class="button-arrow">→</span>
+                            </button>
+
+                        </form>
+
+                    </div>
+
+
+                    <div class="welcome-footer">
+                        <span>DOCUMENTO CONFIDENCIAL</span>
+                        <span>ACCESO RESTRINGIDO</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================
+                 PANTALLA 2: CÓDIGO SECRETO
+            ================================== -->
+
+            <section
+                id="screen-access"
+                class="screen access-screen"
+                data-screen="access"
+                hidden
+            >
+
+                <div class="access-content">
+
+                    <div class="section-label">
+                        <span class="label-line"></span>
+                        VERIFICACIÓN DE IDENTIDAD
+                    </div>
+
+                    <div class="access-symbol">
+                        🔒
+                    </div>
+
+                    <h2 class="screen-title">
+                        ACCESO
+                        <span>RESTRINGIDO</span>
+                    </h2>
+
+                    <p class="screen-description">
+                        Para acceder a los expedientes necesitas
+                        proporcionar la palabra de autorización.
+                    </p>
+
+
+                    <div class="access-panel">
+
+                        <div class="panel-heading">
+                            <span class="panel-number">02</span>
+
+                            <div>
+                                <h3>CÓDIGO DE AUTORIZACIÓN</h3>
+                                <p>Introduce la palabra secreta.</p>
+                            </div>
+                        </div>
+
+
+                        <form id="code-form">
+
+                            <div class="form-group">
+
+                                <label for="access-code">
+                                    PALABRA SECRETA
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="access-code"
+                                    name="accessCode"
+                                    placeholder="Introduce el código"
+                                    autocomplete="off"
+                                    maxlength="40"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <button
+                                type="submit"
+                                class="primary-button"
+                            >
+                                <span>VERIFICAR ACCESO</span>
+                                <span class="button-arrow">→</span>
+                            </button>
+
+                        </form>
+
+
+                        <p
+                            id="code-feedback"
+                            class="form-feedback"
+                            aria-live="polite"
+                        ></p>
+
+                    </div>
+
+                    <div class="confidential-stamp">
+                        TOP SECRET
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================
+                 PANTALLA 3: PREPARACIÓN
+            ================================== -->
+
+            <section
+                id="screen-briefing"
+                class="screen briefing-screen"
+                data-screen="briefing"
+                hidden
+            >
+
+                <div class="briefing-content">
+
+                    <div class="section-label">
+                        <span class="label-line"></span>
+                        EXPEDIENTE AUTORIZADO
+                    </div>
+
+                    <h2 class="screen-title">
+                        LA INVESTIGACIÓN
+                        <span>COMIENZA</span>
+                    </h2>
+
+
+                    <div class="briefing-card">
+
+                        <div class="briefing-top">
+                            <span>DOCUMENTO DE INVESTIGACIÓN</span>
+                            <span>EXP. 0007</span>
+                        </div>
+
+
+                        <div class="briefing-body">
+
+                            <p class="briefing-label">
+                                INVESTIGADOR REGISTRADO
+                            </p>
+
+                            <h3 id="briefing-player-name">
+                                INVESTIGADOR
+                            </h3>
+
+                            <div class="briefing-divider"></div>
+
+                            <div class="briefing-statistics">
+
+                                <div class="briefing-stat">
+                                    <strong>07</strong>
+                                    <span>ACERTIJOS</span>
+                                </div>
+
+                                <div class="briefing-stat">
+                                    <strong>15:00</strong>
+                                    <span>MINUTOS</span>
+                                </div>
+
+                            </div>
+
+
+                            <p class="briefing-warning">
+                                Dispones de quince minutos para resolver
+                                los siete expedientes.
+                            </p>
+
+                        </div>
+
+
+                        <div class="briefing-bottom">
+                            <span>CONFIDENCIAL</span>
+                            <span>UNIDAD DE INVESTIGACIÓN</span>
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        id="start-game-button"
+                        class="primary-button start-button"
+                    >
+                        <span>INICIAR INVESTIGACIÓN</span>
+                        <span class="button-arrow">→</span>
+                    </button>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================
+                 PANTALLA 4: ZONA DE JUEGO
+            ================================== -->
+
+            <section
+                id="screen-game"
+                class="screen game-screen"
+                data-screen="game"
+                hidden
+            >
+
+                <!-- BARRA SUPERIOR DEL JUEGO -->
+
+                <div class="game-header">
+
+                    <div class="game-case-counter">
+
+                        <span class="game-counter-label">
+                            EXPEDIENTE
+                        </span>
+
+                        <strong id="case-counter">
+                            01 / 07
+                        </strong>
+
+                    </div>
+
+
+                    <div class="game-timer">
+
+                        <span class="timer-label">
+                            TIEMPO RESTANTE
+                        </span>
+
+                        <strong id="timer-display">
+                            15:00
+                        </strong>
+
+                    </div>
+
+
+                    <div class="game-score">
+
+                        <div class="score-item correct-score">
+                            <span>♥</span>
+                            <strong id="correct-count">0</strong>
+                        </div>
+
+                        <div class="score-item incorrect-score">
+                            <span>💀</span>
+                            <strong id="incorrect-count">0</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BARRA DE PROGRESO -->
+
+                <div class="game-progress-container">
+
+                    <div class="game-progress-information">
+
+                        <span>PROGRESO DE INVESTIGACIÓN</span>
+
+                        <span id="progress-text">
+                            0 DE 7 COMPLETADOS
+                        </span>
+
+                    </div>
+
+                    <div
+                        class="game-progress-track"
+                        role="progressbar"
+                        aria-label="Progreso de investigación"
+                        aria-valuemin="0"
+                        aria-valuemax="7"
+                        aria-valuenow="0"
+                        id="progress-bar-container"
+                    >
+
+                        <div
+                            id="progress-bar"
+                            class="game-progress-fill"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONTENIDO DEL ACERTIJO -->
+
+                <div class="case-container">
+
+                    <div class="case-heading">
+
+                        <div class="case-identification">
+
+                            <span id="case-number-label">
+                                ACERTIJO 01
+                            </span>
+
+                            <span class="case-status">
+                                EN INVESTIGACIÓN
+                            </span>
+
+                        </div>
+
+
+                        <h2 id="case-title">
+                            LA ÚLTIMA LLAMADA
+                        </h2>
+
+
+                        <p
+                            id="case-introduction"
+                            class="case-introduction"
+                        >
+                            Analiza los acontecimientos y descubre
+                            qué ocurrió realmente.
+                        </p>
+
+                    </div>
+
+
+                    <!-- AQUÍ JAVASCRIPT INSERTARÁ
+                         LOS PERSONAJES, DOCUMENTOS,
+                         EVIDENCIAS Y MECÁNICAS -->
+
+                    <div
+                        id="case-content"
+                        class="case-content"
+                    >
+
+                        <div class="loading-placeholder">
+                            <span class="loading-symbol">◇</span>
+
+                            <p>
+                                PREPARANDO EXPEDIENTE...
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <!-- MENSAJES DE RESPUESTA -->
+
+                    <div
+                        id="game-feedback"
+                        class="game-feedback"
+                        aria-live="polite"
+                    ></div>
+
+
+                </div>
+
+
+                <!-- NAVEGACIÓN DEL JUEGO -->
+
+                <div class="game-navigation">
+
+                    <button
+                        type="button"
+                        id="back-to-case-button"
+                        class="secondary-button"
+                    >
+                        ← VOLVER AL EXPEDIENTE
+                    </button>
+
+
+                    <div class="game-navigation-information">
+                        INVESTIGACIÓN CONFIDENCIAL
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================
+                 PANTALLA 5: RESULTADOS FINALES
+            ================================== -->
+
+            <section
+                id="screen-results"
+                class="screen results-screen"
+                data-screen="results"
+                hidden
+            >
+
+                <div class="results-content">
+
+                    <div class="section-label">
+                        <span class="label-line"></span>
+                        CIERRE DE INVESTIGACIÓN
+                    </div>
+
+
+                    <h2 class="screen-title">
+                        INFORME
+                        <span>FINAL</span>
+                    </h2>
+
+
+                    <div class="results-card">
+
+                        <div class="results-card-header">
+                            <span>EXPEDIENTE COMPLETADO</span>
+                            <span>FINAL / 007</span>
+                        </div>
+
+
+                        <div class="results-player">
+
+                            <span>INVESTIGADOR</span>
+
+                            <h3 id="result-player-name">
+                                NOMBRE DEL PARTICIPANTE
+                            </h3>
+
+                        </div>
+
+
+                        <div class="results-main-statistics">
+
+                            <div class="result-stat">
+
+                                <span class="result-stat-label">
+                                    RESPUESTAS CORRECTAS
+                                </span>
+
+                                <strong id="result-correct">
+                                    0 / 7
+                                </strong>
+
+                            </div>
+
+
+                            <div class="result-stat">
+
+                                <span class="result-stat-label">
+                                    TIEMPO UTILIZADO
+                                </span>
+
+                                <strong id="result-time">
+                                    00:00
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="results-indicators">
+
+                            <div class="result-indicator heart-indicator">
+
+                                <span class="indicator-icon">♥</span>
+
+                                <div>
+                                    <strong id="result-hearts">
+                                        0
+                                    </strong>
+
+                                    <span>CORAZONES</span>
+                                </div>
+
+                            </div>
+
+
+                            <div class="result-indicator skull-indicator">
+
+                                <span class="indicator-icon">💀</span>
+
+                                <div>
+                                    <strong id="result-skulls">
+                                        0
+                                    </strong>
+
+                                    <span>CALAVERAS</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="results-status">
+
+                            <span>ESTADO DE LA INVESTIGACIÓN</span>
+
+                            <strong id="result-status">
+                                INVESTIGACIÓN FINALIZADA
+                            </strong>
+
+                        </div>
+
+
+                        <div
+                            id="result-case-list"
+                            class="result-case-list"
+                        ></div>
+
+
+                        <div class="results-card-footer">
+                            SISTEMA DE INVESTIGACIÓN / CIERRE DE EXPEDIENTE
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+
+        <!-- =====================================
+             PIE DE PÁGINA
+        ====================================== -->
+
+        <footer class="main-footer">
+
+            <div>
+                EXPEDIENTES DE INVESTIGACIÓN
+            </div>
+
+            <div>
+                TODOS LOS CASOS SON FICTICIOS
+            </div>
+
+            <div>
+                © 2026
+            </div>
+
+        </footer>
+
+
+    </div>
+
+
+
+    <!-- =====================================
+         VENTANA DE EVIDENCIAS
+    ====================================== -->
+
+    <div
+        id="evidence-modal"
+        class="modal-overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="evidence-modal-title"
+        hidden
+    >
+
+        <div class="modal-container">
+
+            <div class="modal-header">
+
+                <div>
+                    <span class="modal-label">
+                        DOCUMENTO DE INVESTIGACIÓN
+                    </span>
+
+                    <h2 id="evidence-modal-title">
+                        EVIDENCIA
+                    </h2>
+                </div>
+
+
+                <button
+                    type="button"
+                    id="close-evidence-modal"
+                    class="modal-close-button"
+                    aria-label="Cerrar evidencia"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <div
+                id="evidence-modal-content"
+                class="modal-content"
+            ></div>
+
+
+            <div class="modal-footer">
+                MATERIAL CONFIDENCIAL
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================
+         NOTIFICACIONES
+    ====================================== -->
+
+    <div
+        id="toast-container"
+        class="toast-container"
+        aria-live="polite"
+        aria-atomic="true"
+    ></div>
+
+
+</body>
+</html>
